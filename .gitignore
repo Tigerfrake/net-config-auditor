@@ -10,3 +10,4 @@ report.json
 # Never commit real device configs
 configs/
 real-configs/
+inventory.csv

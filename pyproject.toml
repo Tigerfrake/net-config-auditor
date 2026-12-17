@@ -14,9 +14,11 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest"]
+live = ["netmiko>=4.0"]
 
 [project.scripts]
 netaudit = "netaudit.cli:main"
+netaudit-collect = "netaudit.collector:main"
 
 [tool.setuptools]
 packages = ["netaudit"]

@@ -1,0 +1,5 @@
+# host and username are required; name, device_type and port are optional.
+# device_type uses Netmiko names (cisco_ios, cisco_xe, cisco_nxos, ...). Default: cisco_ios.
+name,host,device_type,username,port
+R1-EDGE,192.0.2.11,cisco_ios,netops,22
+R2-CORE,192.0.2.12,cisco_ios,netops,22
