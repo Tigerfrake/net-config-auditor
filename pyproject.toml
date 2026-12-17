@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netaudit"
+version = "0.1.0"
+description = "Static security and hygiene auditor for Cisco IOS-style network device configs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["network", "security", "audit", "cisco", "telecom", "compliance"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+netaudit = "netaudit.cli:main"
+
+[tool.setuptools]
+packages = ["netaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
