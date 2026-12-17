@@ -7,7 +7,7 @@ name = "netaudit"
 version = "0.1.0"
 description = "Static security and hygiene auditor for Cisco IOS-style network device configs"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 keywords = ["network", "security", "audit", "cisco", "telecom", "compliance"]
 dependencies = []

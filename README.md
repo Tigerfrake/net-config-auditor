@@ -4,7 +4,7 @@ A static security and hygiene auditor for Cisco IOS-style network device configu
 Point it at a folder of configs and get a scored, prioritised report of weaknesses, each
 with the offending line and the exact fix.
 
-Zero dependencies. Python 3.9+.
+Zero dependencies. Python 3.10+.
 
 ## Why
 
