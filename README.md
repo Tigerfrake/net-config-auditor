@@ -1,5 +1,7 @@
 # netaudit
 
+![CI](https://github.com/Tigerfrake/net-config-auditor/actions/workflows/ci.yml/badge.svg)
+
 A static security and hygiene auditor for Cisco IOS-style network device configurations.
 Point it at a folder of configs and get a scored, prioritised report of weaknesses, each
 with the offending line and the exact fix.
@@ -18,7 +20,7 @@ rules so reviews are fast, repeatable and automatable (it returns a CI-friendly 
 git clone https://github.com/Tigerfrake/net-config-auditor.git
 cd net-config-auditor
 python3 -m venv .venv && source .venv/bin/activate
-python3 -m pip install -e ".[dev]"
+python3 -m pip install -e ".[dev,live]"
 ```
 
 ## Usage
@@ -34,6 +36,25 @@ netaudit samples/ --fail-on none           # never fail the build
 
 **Exit codes:** `0` clean (nothing at or above `--fail-on`, default `high`), `1` findings
 at or above the threshold, `2` usage error.
+
+## Live collection (optional)
+
+`netaudit-collect` pulls running configs straight from devices over SSH, then optionally
+audits them. It is read-only: the only command it ever sends is `show running-config`.
+
+```bash
+cp inventory.example.csv inventory.csv      # edit with your lab devices
+export NETAUDIT_PASSWORD='...'              # or leave unset to be prompted
+netaudit-collect inventory.csv --audit      # collect, then audit what was collected
+netaudit-collect inventory.csv -o configs/  # collect only
+```
+
+- The password is read from `NETAUDIT_PASSWORD` or a hidden prompt, never from a
+  command-line argument.
+- Collected configs are saved owner-readable only (`chmod 600`) in `configs/`, which is
+  git-ignored.
+- One unreachable device never stops the others; the exit code is non-zero if any failed.
+- Use `--enable` if your account needs enable mode to view the full config.
 
 ## Example
 
@@ -109,10 +130,12 @@ python3 -m pytest -v
   ACL referenced by a rule actually contains sensible entries.
 - Rules reflect common hardening guidance, not a certified compliance benchmark.
   Review findings in the context of your own security policy.
+- The live collector uses Netmiko's default SSH behaviour, which does not verify host
+  keys. Use it on networks you trust, and review host-key handling before production use.
 
 ## Roadmap
 
-- [ ] Live collector (pull running configs over SSH with Netmiko)
+- [x] Live collector (pull running configs over SSH with Netmiko)
 - [ ] Junos and NX-OS parsers
 - [ ] SARIF output for code-scanning dashboards
 - [ ] Per-rule enable/disable and custom severity via a config file
