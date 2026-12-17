@@ -2,6 +2,8 @@
 
 ![CI](https://github.com/Tigerfrake/net-config-auditor/actions/workflows/ci.yml/badge.svg)
 
+![netaudit demo](docs/demo.png)
+
 A static security and hygiene auditor for Cisco IOS-style network device configurations.
 Point it at a folder of configs and get a scored, prioritised report of weaknesses, each
 with the offending line and the exact fix.
